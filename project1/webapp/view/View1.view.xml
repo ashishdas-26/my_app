@@ -1,0 +1,98 @@
+<mvc:View controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Workflow Tasks">
+
+        <content>
+
+            <Table
+                id="taskTable"
+                items="{workflow>/}"
+                growing="true"
+                growingThreshold="20">
+
+                <headerToolbar>
+
+                    <OverflowToolbar>
+
+                        <Title text="Workflow Tasks" />
+
+                        <ToolbarSpacer />
+
+                        <Button
+                            icon="sap-icon://refresh"
+                            text="Refresh"
+                            press=".onRefresh" />
+
+                    </OverflowToolbar>
+
+                </headerToolbar>
+
+
+                <columns>
+
+                    <Column>
+                        <Text text="Subject" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Activity" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Status" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Priority" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Created By" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Created At" />
+                    </Column>
+
+                </columns>
+
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text
+                                text="{workflow>subject}" />
+
+                            <Text
+                                text="{workflow>activityId}" />
+
+                            <ObjectStatus
+                                text="{workflow>status}" />
+
+                            <Text
+                                text="{workflow>priority}" />
+
+                            <Text
+                                text="{workflow>createdBy}" />
+
+                            <Text
+                                text="{workflow>createdAt}" />
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
